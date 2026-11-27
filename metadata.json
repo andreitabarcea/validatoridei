@@ -1,0 +1,8 @@
+{
+  "name": "Validor",
+  "description": "Asistent de descoperire și validare a ideilor vandabile pe baza șablonului complet în 12 criterii.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

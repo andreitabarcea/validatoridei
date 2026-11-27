@@ -1,0 +1,207 @@
+import type { BusinessIdeaDossier } from '../types';
+
+export const STARTER_EXAMPLES: BusinessIdeaDossier[] = [
+  {
+    id: 'example_seap_radar',
+    title: 'Radar SEAP pentru Subcontractori în Construcții',
+    tagline: 'Alertă zilnică inteligentă cu licitații publice relevante, rezumat AI al caietului de sarcini și estimare rapidă de eligibilitate.',
+    category: 'Data Intelligence / GovTech B2B',
+    overallVerdict: 'strong',
+    executiveSummary:
+      'Firmele mici și mijlocii de instalații, tâmplărie și construcții pierd ore zilnic căutând manual pe e-Licitatie.ro sau ratează licitații profitabile ascunse în PDF-uri de 80 de pagini. Un instrument axat pe filtrare precisă + extragere automată a cerințelor tehnice are o valoare imediat măsurabilă și retenție ridicată.',
+    isB2BLabel: 'B2B',
+    marketLabel: 'România (Local)',
+    nicheLabel: 'Firme construcții & instalații',
+    estimatedPriceRange: '99 – 249 €/lună',
+    firstValidationSteps: [
+      'Extrage manual 50 de firme active din România cu cod CAEN 4120/4322 care au câștigat măcar o achiziție directă în ultimele 12 luni.',
+      'Trimite gratuit timp de 5 zile un raport PDF pe email cu 3 licitații noi rezumate și cere un apel de 10 minute cu administratorul.',
+      'Cere un abonament pilot de 79 €/lună primelor 5 firme care deschid raportul zilnic înainte de a construi dashboard-ul complet.',
+    ],
+    blindSpots: [
+      'Structura site-ului SEAP / SICAP se poate schimba periodic, necesitând mentenanță activă pentru scraper-e.',
+      'Unele firme mici se bazează deja pe consultanți externi de achiziții publice și preferă servicii „la cheie”, nu software.',
+    ],
+    pivotSuggestions: [
+      'Vinde produsul direct către firmele de consultanță în achiziții publice (care gestionează 10–30 de clienți fiecare) pentru un tichet de 299 €/lună.',
+      'Adaugă monitorizarea cumpărărilor directe și a contractelor atribuite competitorilor din același județ.',
+    ],
+    criteria: {
+      internationalCompetitors: {
+        verdict: 'favorable',
+        shortAnswer: 'Da, piață validată în UE și SUA',
+        analysis: 'Există jucători consacrați internațional precum GovWin, Tenderly, Tendios sau Tenders Electronic Daily (TED) aggregators. Faptul că companiile plătesc mii de euro anual pentru inteligență pe licitații confirmă disponibilitatea de plată.',
+        keyTakeaway: 'Modelul SaaS de monitorizare licitații este dovedit global cu marje ridicate.',
+      },
+      localCompetitors: {
+        verdict: 'favorable',
+        shortAnswer: 'Câțiva agregatori vechi, fără analiză AI',
+        analysis: 'În România există platforme precum Licitatia.ro, Licitații-Publice.ro sau IBC Focus, dar majoritatea oferă alerte brute pe cuvinte cheie fără extragerea cerințelor din caietele de sarcini PDF.',
+        keyTakeaway: 'Competiția locală are interfețe învechite și zgomot mare în alerte.',
+      },
+      realProblem: {
+        verdict: 'favorable',
+        shortAnswer: 'Da, timp pierdut și contracte ratate',
+        analysis: 'Un ofertant sau administrator pierde 1–2 ore pe zi filtrând anunțuri irelevante și citind documentații stufoase pentru a descoperi la pagina 45 că nu îndeplinește o certificare.',
+        keyTakeaway: 'Un singur contract câștigat de 30.000 € acoperă abonamentul pe 10 ani.',
+      },
+      differentiation: {
+        verdict: 'favorable',
+        shortAnswer: 'Rezumat AI din caietul de sarcini + scor eligibilitate',
+        analysis: 'În loc să trimiți un link brut către SEAP, aplicația parsează PDF-urile atașate, extrage garanția de participare, termenul limită, codurile CPV și cerințele eliminatorii direct pe profilul firmei.',
+        keyTakeaway: 'Diferențiere clară prin trecerea de la „listă de linkuri” la „decizie Go/No-Go în 60 de secunde”.',
+      },
+      longTermVsTrend: {
+        verdict: 'favorable',
+        shortAnswer: 'Nevoie structurală pe termen lung',
+        analysis: 'Achizițiile publice din România și fondurile europene (PNRR, programe regionale) sunt constante an de an, indiferent de ciclurile tehnologice. AI-ul este doar motorul de eficiență, nu produsul în sine.',
+        keyTakeaway: 'Piața de achiziții publice rămâne stabilă și reglementată pe termen lung.',
+      },
+      resources: {
+        verdict: 'favorable',
+        shortAnswer: 'Fezabil bootstrapped, cost API redus',
+        analysis: 'Dezvoltarea MVP-ului necesită un backend de colectare date, un pipeline de parsare PDF + LLM și o interfață web simplă cu alerte pe email/WhatsApp. Costul lunar de servere și API pentru primii 50 de clienți este sub 120 €.',
+        keyTakeaway: 'Mentenanța principală este monitorizarea zilnică a surselor de date.',
+      },
+      skillsMatch: {
+        verdict: 'favorable',
+        shortAnswer: 'Potrivire excelentă cu Web, AI și Data Mining',
+        analysis: 'Proiectul combină direct web development, data mining/scraping și procesare documente cu LLM-uri. Nu necesită aplicație mobilă nativă sau infrastructură hardware.',
+        keyTakeaway: 'Poate fi construit integral de un fondator tehnic cu abilități de web + AI + data mining.',
+      },
+      nicheAudience: {
+        verdict: 'favorable',
+        shortAnswer: 'Da, nișă ușor de segmentat pe cod CAEN',
+        analysis: 'Începând strict cu firmele de construcții, instalații electrice/termice sau furnizori IT, mesajul de vânzare devine extrem de specific și credibil.',
+        keyTakeaway: 'Peste 15.000 de firme eligibile în România identificabile după cod CAEN și cifră de afaceri.',
+      },
+      isB2B: {
+        verdict: 'favorable',
+        shortAnswer: 'Da, B2B pur cu facturare pe firmă',
+        analysis: 'Achiziția este o cheltuială deductibilă de firmă, cu ciclu de decizie scurt în IMM-uri (decide direct administratorul sau directorul tehnic).',
+        keyTakeaway: 'Fără fricțiune de achiziții enterprise; decizia se ia în 1–2 apeluri.',
+      },
+      localProblemTarget: {
+        verdict: 'favorable',
+        shortAnswer: 'Problemă specifică ecosistemului SEAP/SICAP România',
+        analysis: 'Documentațiile sunt în limba română, urmează Legea 98/2016 și portalul național SEAP. Competitorii americani nu localizează aceste fluxuri.',
+        keyTakeaway: 'Barieră naturală față de competitorii globali datorită legislației și limbii locale.',
+      },
+      whoPaysAndHowMuch: {
+        verdict: 'favorable',
+        shortAnswer: 'Administratorul / directorul de ofertare: 99–249 €/lună',
+        analysis: 'Plan Standard la 99 €/lună pentru o firmă (alerte + 30 caiete rezumate) și Plan Pro/Consultanță la 249 €/lună pentru agenții și firme medii cu monitorizare competitori.',
+        keyTakeaway: 'Cu doar 30 de clienți plătitori ajungi la ~4.000 € MRR.',
+      },
+      canReachCustomers: {
+        verdict: 'caution',
+        shortAnswer: 'Date publice disponibile, dar necesită outreach activ',
+        analysis: 'Listele de firme și istoricul participărilor la licitații sunt publice, deci poți face cold email și apeluri ultra-personalizate („Am văzut că ați ofertat pe CPV X”). Totuși, patronii din construcții răspund mai bine la telefon/WhatsApp decât la reclame.',
+        keyTakeaway: 'Canalul principal: outreach direct bazat pe licitații reale + parteneriate cu consultanți SEAP.',
+      },
+    },
+    createdAt: '2026-11-20T10:00:00.000Z',
+    source: 'example',
+  },
+  {
+    id: 'example_efactura_audit',
+    title: 'Auditor Automat de Facturi Furnizori pentru Firme de Contabilitate',
+    tagline: 'Verifică automat XML-urile e-Factura, detectează erori de TVA, duplicate sau furnizori inactivi ANAF înainte de închiderea de lună.',
+    category: 'FinTech / Contabilitate B2B',
+    overallVerdict: 'strong',
+    executiveSummary:
+      'Introducerea e-Factura a creat un volum uriaș de XML-uri cu coduri greșite, linii necorelate și erori de cote TVA pe care contabilii le verifică manual. Un strat automat de audit care rulează peste facturile descărcate reduce riscul de amenzi și orele de muncă pe final de lună.',
+    isB2BLabel: 'B2B',
+    marketLabel: 'România (Local)',
+    nicheLabel: 'Cabinete de contabilitate (5–30 angajați)',
+    estimatedPriceRange: '79 – 199 €/lună',
+    firstValidationSteps: [
+      'Intervievează 10 contabili șefi sau proprietari de firme CECCAR despre cele mai frecvente 5 erori întâlnite în XML-urile e-Factura.',
+      'Construiește un validator web gratuit (upload 10 XML-uri -> raport PDF de erori) și distribuie-l pe grupurile de contabili.',
+      'Oferă integrarea automată cu SPV / export Saga pentru primele 5 cabinete contra 79 €/lună.',
+    ],
+    blindSpots: [
+      'Integrarea cu SPV (ANAF) implică certificate digitale și uneori instabilitate din partea serverelor ANAF.',
+      'Softurile mari de contabilitate (Saga, SmartBill, Oblio) pot adăuga treptat o parte din aceste verificări.',
+    ],
+    pivotSuggestions: [
+      'Adaugă portal de colectare documente de la clienții cabinetului (reminder automat pe WhatsApp/email pentru extrase bancare lipsă).',
+    ],
+    criteria: {
+      internationalCompetitors: {
+        verdict: 'favorable',
+        shortAnswer: 'Da, categoria „AP Automation & Audit” e masivă',
+        analysis: 'Soluții precum Dext, Vic.ai, Rossum sau AutoEntry generează zeci de milioane de euro automatizând pre-contabilitatea și verificarea documentelor în UK, Franța și SUA.',
+        keyTakeaway: 'Categoria pre-contabilitate automată are retenție excelentă în piețele mature.',
+      },
+      localCompetitors: {
+        verdict: 'caution',
+        shortAnswer: 'Există SmartBill, Oblio, Keez, FGO, dar focusul e emiterea',
+        analysis: 'Majoritatea uneltelor locale se concentrează pe emitere și descărcare e-Factura, nu pe auditul anomaliilor, verificarea furnizorilor cu risc fiscal sau raportarea centralizată pe 80 de firme gestionate de un cabinet.',
+        keyTakeaway: 'Diferența critică este fluxul multi-client gândit pentru cabinetul de contabilitate.',
+      },
+      realProblem: {
+        verdict: 'favorable',
+        shortAnswer: 'Da, stres lunar recurent și risc de sancțiuni',
+        analysis: 'Între data de 10 și 25 ale fiecărei luni, cabinetele de contabilitate sunt sufocate de facturi neconforme, lipsește corelarea cu extrasele bancare și erorile se descoperă târziu.',
+        keyTakeaway: 'Problemă cu frecvență lunară obligatorie, dictată de termenele fiscale.',
+      },
+      differentiation: {
+        verdict: 'favorable',
+        shortAnswer: 'Reguli de audit configurabile + raport automat către client',
+        analysis: 'Sistemul semnalează automat: facturi duplicate, furnizori radiați/inactivi, coduri CPV/NC lipsă și trimite automat clientului lista de clarificări fără ca contabilul să dea 30 de telefoane.',
+        keyTakeaway: 'Economisește exact partea cea mai frustrantă: comunicarea și verificarea manuală.',
+      },
+      longTermVsTrend: {
+        verdict: 'favorable',
+        shortAnswer: 'Structurală — digitalizarea fiscală (e-Factura, SAF-T) se extinde',
+        analysis: 'Raportările digitale obligatorii din România și UE (ViDA) devin tot mai stricte în următorii 5–10 ani, crescând nevoia de verificare automată.',
+        keyTakeaway: 'Tendință legislativă ireversibilă, nu modă trecătoare.',
+      },
+      resources: {
+        verdict: 'caution',
+        shortAnswer: 'MVP accesibil, dar necesită rigoare la securitate și reguli fiscale',
+        analysis: 'Partea tehnică de parsare XML UBL 2.1 și reguli de validare se poate construi cu buget redus. Totuși, va trebui să colaborezi cu un contabil pentru acuratețea regulilor fiscale și să asiguri securitate solidă a datelor.',
+        keyTakeaway: 'Asociază-te cu un expert contabil ca advisor în schimbul accesului gratuit pe viață.',
+      },
+      skillsMatch: {
+        verdict: 'favorable',
+        shortAnswer: 'Potrivire bună pe Web Dev, Data Parsing și AI',
+        analysis: 'Parsarea XML, regulile deterministe + clasificarea AI a liniilor de factură și o interfață curată de dashboard intră direct în zona de web development și AI.',
+        keyTakeaway: '80% din logică este deterministă (ieftină și predictibilă), 20% AI pentru clasificare.',
+      },
+      nicheAudience: {
+        verdict: 'favorable',
+        shortAnswer: 'Da, cabinete de contabilitate cu 30–300 clienți',
+        analysis: 'Piață foarte bine definită, organizată în tabloul public CECCAR și extrem de activă în comunități profesionale online.',
+        keyTakeaway: 'Public ușor de identificat și cu aceleași dureri operaționale în toată țara.',
+      },
+      isB2B: {
+        verdict: 'favorable',
+        shortAnswer: 'Da, B2B pur cu abonament recurent',
+        analysis: 'Un singur cabinet client folosește aplicația pentru zeci de firme, ceea ce reduce rata de abandon (churn) odată integrată în procesul lunar.',
+        keyTakeaway: 'Churn foarte mic după integrarea în rutina lunară a echipei.',
+      },
+      localProblemTarget: {
+        verdict: 'favorable',
+        shortAnswer: '100% ancorată în legislația e-Factura & ANAF România',
+        analysis: 'Se adresează direct firmelor de contabilitate și departamentelor financiare din România care operează cu SPV și formatul RO_CIUS.',
+        keyTakeaway: 'Competitorii globali nu acoperă particularitățile RO_CIUS și ANAF.',
+      },
+      whoPaysAndHowMuch: {
+        verdict: 'favorable',
+        shortAnswer: 'Administratorul cabinetului: 79–199 €/lună în funcție de volum',
+        analysis: 'Preț scalat pe numărul de firme gestionate (ex: 79 €/lună până la 50 firme, 149 €/lună până la 150 firme). Costul per firmă finală este sub 1,5 €/lună.',
+        keyTakeaway: 'ROI evident dacă economisește măcar 8–10 ore de muncă de contabil pe lună.',
+      },
+      canReachCustomers: {
+        verdict: 'favorable',
+        shortAnswer: 'Da — grupuri CECCAR, un tool gratuit de audit și LinkedIn',
+        analysis: 'Contabilii din România sunt extrem de activi pe grupuri dedicate de Facebook, forumuri fiscale și LinkedIn. Un validator gratuit de XML-uri e-Factura atrage lead-uri organice imediat.',
+        keyTakeaway: 'Lead magnet tehnic gratuit + outreach direct pe lista publică de cabinete CECCAR.',
+      },
+    },
+    createdAt: '2026-11-22T14:30:00.000Z',
+    source: 'example',
+  },
+];
